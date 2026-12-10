@@ -1,0 +1,67 @@
+import type { EquipmentDef, EquipmentId } from '../types.js';
+
+export const EQUIPMENT: EquipmentDef[] = [
+  {
+    id: 'pickaxe',
+    name: 'Кирка',
+    description: 'Сила ручного удара. Каждый тап по залежи добывает больше руды.',
+    startLevel: 1,
+    maxLevel: 200,
+    baseCost: 20,
+    costGrowth: 1.42,
+    tiers: ['Деревянная', 'Каменная', 'Медная', 'Железная', 'Стальная', 'Золотая', 'Рубиновая', 'Алмазная', 'Мифриловая'],
+    tierEvery: 25,
+    statLabel: 'руды за удар',
+  },
+  {
+    id: 'drill',
+    name: 'Бур',
+    description: 'Ускоряет всю автоматическую добычу и повышает шанс редких находок.',
+    startLevel: 0,
+    maxLevel: 150,
+    baseCost: 150,
+    costGrowth: 1.5,
+    tiers: ['Ручной бур', 'Паровой бур', 'Дизельный бур', 'Электробур', 'Плазменный бур', 'Квантовый бур'],
+    tierEvery: 25,
+    statLabel: 'к скорости добычи',
+  },
+  {
+    id: 'miners',
+    name: 'Шахтёры',
+    description: 'Автоматические шахтёры копают во всех открытых шахтах, даже когда вас нет.',
+    startLevel: 0,
+    maxLevel: 120,
+    baseCost: 15,
+    costGrowth: 1.3,
+    tiers: ['Бригада', 'Артель', 'Смена', 'Колонна', 'Легион'],
+    tierEvery: 25,
+    statLabel: 'руды/сек на шахту',
+  },
+  {
+    id: 'conveyor',
+    name: 'Конвейер',
+    description: 'Пропускная способность ленты в каждой шахте. Всё, что сверх лимита, теряется.',
+    startLevel: 1,
+    maxLevel: 200,
+    baseCost: 40,
+    costGrowth: 1.42,
+    tiers: ['Тачки', 'Ленточный', 'Двухленточный', 'Скоростной', 'Магнитный', 'Гравитационный'],
+    tierEvery: 25,
+    statLabel: 'руды/сек на шахту',
+  },
+  {
+    id: 'refinery',
+    name: 'Переработка',
+    description: 'Автоматически перерабатывает руду в монеты с надбавкой к цене.',
+    startLevel: 0,
+    maxLevel: 150,
+    baseCost: 400,
+    costGrowth: 1.5,
+    tiers: ['Плавильня', 'Литейный цех', 'Обогатительная фабрика', 'Завод', 'Комбинат', 'Синтезатор'],
+    tierEvery: 25,
+    statLabel: 'руды/сек',
+  },
+];
+
+export const EQUIPMENT_MAP = Object.fromEntries(EQUIPMENT.map((e) => [e.id, e])) as Record<EquipmentId, EquipmentDef>;
+export const EQUIPMENT_IDS = EQUIPMENT.map((e) => e.id);

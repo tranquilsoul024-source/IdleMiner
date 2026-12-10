@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Idle Miner — Шахтёрская Империя</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <div id="game-canvas"></div>
+
+      <header id="hud">
+        <div class="hud-row">
+          <div class="pill pill-coins">
+            <span class="ico" data-ico="coin"></span>
+            <div class="pill-col">
+              <strong id="hud-coins">0</strong>
+              <small id="hud-rate">+0/с</small>
+            </div>
+          </div>
+          <div class="hud-right">
+            <div class="pill pill-tokens" title="Жетоны шахтёра">
+              <span class="ico" data-ico="token"></span>
+              <strong id="hud-tokens">0</strong>
+            </div>
+            <div id="hud-premium" class="badge-prem hidden">PRO</div>
+          </div>
+        </div>
+        <div class="hud-sub">
+          <button id="btn-mine-pill" class="mine-pill" type="button">
+            <span id="hud-mine-name">Медная Жила</span>
+            <span id="hud-mine-depth" class="depth-tag">Ур. 1</span>
+          </button>
+          <div id="hud-status-chips" class="chips"></div>
+        </div>
+      </header>
+
+      <div id="quick-actions">
+        <button id="btn-quick-sell" class="fab fab-sell hidden" type="button">
+          <span class="ico" data-ico="cart"></span>
+          <span id="quick-sell-val">Продать</span>
+        </button>
+        <button id="btn-quick-deepen" class="fab fab-deepen" type="button">
+          <span class="ico" data-ico="arrowUp"></span>
+          <span id="quick-deepen-val">Углубить</span>
+        </button>
+      </div>
+
+      <div id="toast-stack"></div>
+
+      <section id="sheet" class="sheet closed" aria-hidden="true">
+        <div class="sheet-bar">
+          <div class="sheet-title-wrap">
+            <h2 id="sheet-title">Склад</h2>
+            <div id="sheet-sub" class="sheet-sub"></div>
+          </div>
+          <button id="sheet-close" class="icon-btn" type="button" aria-label="Закрыть">✕</button>
+        </div>
+        <div id="sheet-body" class="sheet-body"></div>
+      </section>
+
+      <nav id="nav">
+        <button class="nav-btn" data-tab="storage" type="button">
+          <span class="ico" data-ico="ore"></span><span>Склад</span>
+        </button>
+        <button class="nav-btn" data-tab="equipment" type="button">
+          <span class="ico" data-ico="pickaxe"></span><span>Техника</span>
+        </button>
+        <button class="nav-btn" data-tab="mines" type="button">
+          <span class="ico" data-ico="mine"></span><span>Шахты</span>
+        </button>
+        <button class="nav-btn" data-tab="quests" type="button">
+          <span class="ico" data-ico="trophy"></span><span>Задания</span><em class="dot hidden" id="dot-quests"></em>
+        </button>
+        <button class="nav-btn" data-tab="ranks" type="button">
+          <span class="ico" data-ico="crown"></span><span>Рейтинг</span>
+        </button>
+        <button class="nav-btn" data-tab="shop" type="button">
+          <span class="ico" data-ico="star"></span><span>Магазин</span>
+        </button>
+      </nav>
+
+      <div id="modal-backdrop" class="modal-backdrop hidden">
+        <div id="modal-card" class="modal-card"></div>
+      </div>
+
+      <div id="boot-screen" class="boot-screen">
+        <div class="boot-card">
+          <div class="boot-logo" data-ico="pickaxe"></div>
+          <h1>Idle Miner</h1>
+          <p id="boot-msg">Спускаемся в шахту…</p>
+          <button id="boot-retry" class="btn btn-gold hidden" type="button">Повторить</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

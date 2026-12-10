@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: idle_miner
+      POSTGRES_USER: miner
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-miner_dev_pass}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U miner -d idle_miner"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      NODE_ENV: production
+      PORT: 8080
+      DATABASE_URL: postgres://miner:${POSTGRES_PASSWORD:-miner_dev_pass}@postgres:5432/idle_miner
+      BOT_TOKEN: ${BOT_TOKEN}
+      PUBLIC_URL: ${PUBLIC_URL}
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET}
+      ADMIN_TOKEN: ${ADMIN_TOKEN}
+      CORS_ORIGIN: ${CORS_ORIGIN:-}
+
+volumes:
+  pgdata:
