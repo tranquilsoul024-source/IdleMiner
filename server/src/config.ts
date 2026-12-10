@@ -34,5 +34,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   }
   if (isProd && !cfg.BOT_TOKEN) throw new Error('BOT_TOKEN is required in production');
   if (!cfg.PUBLIC_URL && env.RENDER_EXTERNAL_URL) cfg.PUBLIC_URL = env.RENDER_EXTERNAL_URL;
+  // Telegram setWebhook secret_token allows only [A-Za-z0-9_-]
+  if (cfg.WEBHOOK_SECRET) cfg.WEBHOOK_SECRET = cfg.WEBHOOK_SECRET.replace(/[^A-Za-z0-9_-]/g, '');
   return { ...cfg, isProd };
 }
